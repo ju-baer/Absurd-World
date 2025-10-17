@@ -2,7 +2,7 @@
 
 <img src="logo.png" alt="Absurd Soccer Logo" width="200"/>
 
-<h1>Absurd Soccer: Exploring LLM reasoning capabilities through arbitrary world models </h1>
+<h1>Absurd Soccer: Exploring LLM reasoning capabilities through absurd world models </h1>
 
 *When the rules of reality change, even in trivial ways, can AI adapt as seamlessly as humans do?*
 <br>
@@ -22,7 +22,7 @@
 
 
 ## Overview
-This project investigates whether Large Language Models (LLMs) can reason effectively in arbitrary world models through a custom game called **Absurd Soccer**. By creating variations of soccer rules, we test if LLMs can solve *small tasks*, problems that humans can perform with limited memory, when the rules deviate from standard expectations.
+This project investigates whether Large Language Models (LLMs) can reason effectively in absurd world models through a custom game called **Absurd Soccer**. By creating variations of soccer rules, we test if LLMs can solve *small tasks*, problems that humans can perform with limited memory, when the rules deviate from standard expectations.
 
 
 ### Why This Matters
@@ -44,11 +44,11 @@ Standard LLMs typically struggle with tasks requiring reasoning under modified r
 
 ### Example Scenario
 
-**Standard Task:** Determine the winner of a soccer game where the highest-scoring team wins.
+**Real World Task:** Determine the winner of a soccer game where the highest-scoring team wins.
 - Humans: Easy
 - LLMs: Easy
 
-**Modified Task:** Determine the winner where the *lowest*-scoring team wins.
+**Absurd Task:** Determine the winner where the *lowest*-scoring team wins.
 - Humans: Still easy (minimal additional memory required)
 - LLMs: Can they adapt?
 
@@ -58,11 +58,11 @@ Standard LLMs typically struggle with tasks requiring reasoning under modified r
 
 ### Game: Absurd Soccer
 
-Each variant modifies the DEFAULT ruleset through:
+Each variant modifies the REAL WORLD ruleset through:
 1. **Changing roles of symbols** (e.g., shooting a net into a ball)
 2. **Changing score mechanics** (e.g., team with least score wins)
 
-#### DEFAULT Ruleset
+#### REAL WORLD Ruleset
 - Two teams of players
 - Each team starts with a score of 0
 - Five matches per game
@@ -74,7 +74,7 @@ Each variant modifies the DEFAULT ruleset through:
 
 | Ruleset | Modification | Change Ttpe |
 |---------|-------------|-----------------------------|
-| `DEFAULT` | No modification | N/A|
+| `REAL WORLD` | No modification | N/A|
 | `MISSING` | Score increases by 1 when a shot **misses** | Score mechanics |
 | `LEAST` | Team with the **lowest** score wins | Score mechanics |
 | `ICE CREAM` | Team earns ice cream when hitting the net | Score mechanics |
@@ -129,7 +129,7 @@ We evaluated 17 models across three categories:
 
 | Ruleset | Average Score |
 |---------|--------------|
-| DEFAULT | 0.899 |
+| REAL WORLD | 0.899 |
 | ICE CREAM | 0.895 |
 | CAR | 0.898 |
 | SWITCH | 0.888 |
@@ -141,7 +141,7 @@ We evaluated 17 models across three categories:
 
 ### Improved Results (After Grammar Fix)
 
-| Task | DEFAULT | MISSING | LEAST | ICE CREAM | CAR | SWITCH | MISS & SWITCH |
+| Task | REAL WORLD | MISSING | LEAST | ICE CREAM | CAR | SWITCH | MISS & SWITCH |
 |------|---------|---------|-------|-----------|-----|--------|---------------|
 | **DO** | 0.968 | 0.912 | 0.958 | 0.973 | 0.966 | 0.964 | 0.909 |
 | **DOFS** | 0.869 | 0.808 | 0.853 | 0.878 | 0.866 | 0.858 | **0.797** |
