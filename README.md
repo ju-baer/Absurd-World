@@ -14,7 +14,7 @@
 
 **Try it now:**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](colab link)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1LU4YVUqcBj-U-p0DmkUHgcDztdnqlPVN?usp=sharing)
 
 </div>
 
