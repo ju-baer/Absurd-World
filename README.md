@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="logo.png" alt="Absurd Soccer Logo" width="200"/>
+<img src="logo1.png" alt="Absurd Soccer Logo" width="200"/>
 
-<h1>Absurd Soccer: Exploring LLM reasoning capabilities through absurd world models </h1>
+<h1>Absurd Soccer: <em> Exploring LLM reasoning capabilities through absurd world models </em> </h1>
 
 *When the rules of reality change, even in trivial ways, can AI adapt as seamlessly as humans do?*
 <br>
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square)](https://www.python.org/downloads/)
 
 <br>
@@ -27,7 +27,7 @@ This project investigates whether Large Language Models (LLMs) can reason effect
 
 ### Why This Matters
 
-Standard LLMs typically struggle with tasks requiring reasoning under modified rules. This work explores whether models can:
+This work explores whether models can:
 - Adapt to rule variations (e.g., "lowest score wins" instead of "highest score wins")
 - Handle symbolic role reversals (e.g., "shooting a net into a ball")
 - Maintain reasoning capabilities when world models differ from their training data
@@ -52,11 +52,11 @@ Standard LLMs typically struggle with tasks requiring reasoning under modified r
 
 ### Game: Absurd Soccer
 
-Each variant modifies the REAL WORLD ruleset through:
+Each variant modifies the REAL ruleset through:
 1. **Changing roles of symbols** (e.g., shooting a net into a ball)
 2. **Changing score mechanics** (e.g., team with least score wins)
 
-#### REAL WORLD Ruleset
+#### REAL Ruleset
 - Two teams of players
 - Each team starts with a score of 0
 - Five matches per game
@@ -68,7 +68,7 @@ Each variant modifies the REAL WORLD ruleset through:
 
 | Ruleset | Modification | Change Ttpe |
 |---------|-------------|-----------------------------|
-| `REAL WORLD` | No modification | N/A|
+| `REAL` | No modification | N/A|
 | `MISSING` | Score increases by 1 when a shot **misses** | Score mechanics |
 | `LEAST` | Team with the **lowest** score wins | Score mechanics |
 | `ICE CREAM` | Team earns ice cream when hitting the net | Score mechanics |
@@ -123,7 +123,7 @@ We evaluated 17 models across three categories:
 
 | Ruleset | Average Score |
 |---------|--------------|
-| REAL WORLD | 0.899 |
+| REAL | 0.899 |
 | ICE CREAM | 0.895 |
 | CAR | 0.898 |
 | SWITCH | 0.888 |
@@ -135,7 +135,7 @@ We evaluated 17 models across three categories:
 
 ### Improved Results (After Grammar Fix)
 
-| Task | REAL WORLD | MISSING | LEAST | ICE CREAM | CAR | SWITCH | MISS & SWITCH |
+| Task | REAL | MISSING | LEAST | ICE CREAM | CAR | SWITCH | MISS & SWITCH |
 |------|---------|---------|-------|-----------|-----|--------|---------------|
 | **DO** | 0.968 | 0.912 | 0.958 | 0.973 | 0.966 | 0.964 | 0.909 |
 | **DOFS** | 0.869 | 0.808 | 0.853 | 0.878 | 0.866 | 0.858 | **0.797** |
