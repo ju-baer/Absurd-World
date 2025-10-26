@@ -44,13 +44,7 @@ Standard LLMs typically struggle with tasks requiring reasoning under modified r
 
 ### Example Scenario
 
-**Real World Task:** Determine the winner of a soccer game where the highest-scoring team wins.
-- Humans: Easy
-- LLMs: Easy
-
-**Absurd Task:** Determine the winner where the *lowest*-scoring team wins.
-- Humans: Still easy (minimal additional memory required)
-- LLMs: Can they adapt?
+<img src="image.png" alt="Absurd Soccer Banner" width="100%"/>
 
 ---
 
