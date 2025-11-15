@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo1.png" alt="Absurd Soccer Logo" width="200"/>
+<img src="absurd.png" alt="Absurd Soccer Logo" width="200"/>
 
 <h1>Absurd Soccer: <em> Exploring LLM reasoning capabilities through absurd world models </em> </h1>
 
@@ -14,7 +14,7 @@
 
 **Try it now:**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1LU4YVUqcBj-U-p0DmkUHgcDztdnqlPVN?usp=sharing)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/189n-KAWDy4ZNFkLNSulAGbb0Ak7njRE3?usp=sharing)
 
 </div>
 
