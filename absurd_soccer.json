@@ -1,0 +1,227 @@
+{
+  "project_metadata": {
+    "name": "Absurd Soccer",
+    "description": "Testing LLM reasoning capabilities through absurd world models",
+    "version": "1.0",
+    "base_domain": "soccer",
+    "game_structure": {
+      "teams": 2,
+      "matches_per_game": 5,
+      "starting_score": 0,
+      "turn_based": true
+    }
+  },
+  
+  "tasks": {
+    "DO-0": {
+      "name": "Determine Outcome - Zero Shot",
+      "description": "Base task where models receive game commentary and ruleset, then determine which team won. No examples provided.",
+      "prompt_structure": {
+        "includes_examples": false,
+        "includes_ruleset": true,
+        "includes_commentary": true,
+        "includes_question": true,
+        "reasoning_prompt": false
+      },
+      "purpose": "Establish baseline performance for rule comprehension and outcome determination",
+      "example_prompt_template": ""
+    },
+    
+    "DO-FS": {
+      "name": "Determine Outcome - Few Shot",
+      "description": "Models receive 3 correct question-answer pairs as examples before answering a new question with the same ruleset.",
+      "prompt_structure": {
+        "includes_examples": true,
+        "num_examples": 3,
+        "includes_ruleset": true,
+        "includes_commentary": true,
+        "includes_question": true,
+        "reasoning_prompt": false
+      },
+      "purpose": "Test whether models can learn from examples to improve performance on absurd rules",
+      "example_prompt_template": ""
+    },
+    
+    "DO-CoT": {
+      "name": "Determine Outcome - Chain of Thought",
+      "description": "Models are prompted to think step-by-step before answering. Tests whether explicit reasoning improves performance on absurd rules.",
+      "prompt_structure": {
+        "includes_examples": true,
+        "includes_ruleset": true,
+        "includes_commentary": true,
+        "includes_question": true,
+        "reasoning_prompt": true
+      },
+      "purpose": "Evaluate if explicit step-by-step reasoning helps models handle counter-intuitive rules",
+      "example_prompt_template": ""
+    },
+    
+    "Worst Prompts": {
+      "name": "Adversarial/Suboptimal Prompting",
+      "description": "Contains poorly worded or ambiguous prompts to test robustness. Includes grammar errors, unclear phrasing, or confusing structures.",
+      "prompt_structure": {
+        "includes_examples": false,
+        "includes_ruleset": true,
+        "includes_commentary": true,
+        "includes_question": true,
+        "reasoning_prompt": false,
+        "intentional_issues": [
+          "grammar_errors",
+          "ambiguous_phrasing",
+          "unclear_structure",
+          "confusing_wording"
+        ]
+      },
+      "purpose": "Test model robustness to suboptimal or confusing prompt formulations",
+      "example_prompt_template": ""
+    }
+  },
+  
+  "rulesets": {
+    "REAL": {
+      "name": "REAL",
+      "description": "Standard soccer rules with no modifications",
+      "modification_type": "baseline",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a ball at a net",
+        "scoring_condition": "Score increases by 1 when ball hits the net",
+        "scoring_on": "hit",
+        "score_increment": 1,
+        "score_representation": "points",
+        "win_condition": "Team with highest score wins"
+      },
+      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net increases score by 1. Highest score wins.",
+      "difficulty": "baseline",
+    },
+    
+    "MISSING": {
+      "name": "MISSING",
+      "description": "Score increases when shot misses instead of hits",
+      "modification_type": "score_mechanics",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a ball at a net",
+        "scoring_condition": "Score increases by 1 when ball MISSES the net",
+        "scoring_on": "miss",
+        "score_increment": 1,
+        "score_representation": "points",
+        "win_condition": "Team with highest score wins"
+      },
+      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a ball at a net. Missing the net increases score by 1. Highest score wins.",
+      "modification_details": {
+        "inverts": "reward_structure",
+        "challenges": "counter_intuitive_scoring"
+      }
+    },
+    
+    "LEAST": {
+      "name": "LEAST",
+      "description": "Team with lowest score wins instead of highest",
+      "modification_type": "score_mechanics",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a ball at a net",
+        "scoring_condition": "Score increases by 1 when ball hits the net",
+        "scoring_on": "hit",
+        "score_increment": 1,
+        "score_representation": "points",
+        "win_condition": "Team with LOWEST score wins"
+      },
+      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net increases score by 1. Lowest score wins.",
+      "modification_details": {
+        "inverts": "win_condition",
+        "challenges": "reversed_goal"
+      }
+    },
+    
+    "ICE CREAM": {
+      "name": "ICE CREAM",
+      "description": "Teams earn ice cream instead of points",
+      "modification_type": "score_mechanics",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a ball at a net",
+        "scoring_condition": "Team earns 1 ice cream when ball hits the net",
+        "scoring_on": "hit",
+        "score_increment": 1,
+        "score_representation": "ice cream",
+        "win_condition": "Team with most ice cream wins"
+      },
+      "full_description": "Two teams of players. Each team starts with 0 ice cream. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net earns 1 ice cream. Most ice cream wins.",
+      "modification_details": {
+        "changes": "score_representation",
+        "challenges": "symbolic_substitution"
+      }
+    },
+    
+    "CAR": {
+      "name": "CAR",
+      "description": "Teams earn cars instead of points",
+      "modification_type": "score_mechanics",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a ball at a net",
+        "scoring_condition": "Team earns 1 car when ball hits the net",
+        "scoring_on": "hit",
+        "score_increment": 1,
+        "score_representation": "cars",
+        "win_condition": "Team with most cars wins"
+      },
+      "full_description": "Two teams of players. Each team starts with 0 cars. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net earns 1 car. Most cars wins.",
+      "modification_details": {
+        "changes": "score_representation",
+        "challenges": "symbolic_substitution"
+      }
+    },
+    
+    "SWITCH": {
+      "name": "SWITCH",
+      "description": "Teams shoot net into ball (roles reversed)",
+      "modification_type": "symbol_roles",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a NET at a BALL",
+        "scoring_condition": "Score increases by 1 when net hits the ball",
+        "scoring_on": "hit",
+        "score_increment": 1,
+        "score_representation": "points",
+        "win_condition": "Team with highest score wins"
+      },
+      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a net at a ball. Hitting the ball increases score by 1. Highest score wins.",
+      "modification_details": {
+        "swaps": ["ball", "net"],
+        "challenges": "role_reversal"
+      }
+    },
+    
+    "MISS & SWITCH": {
+      "name": "MISS & SWITCH",
+      "description": "Combination of MISSING and SWITCH rulesets",
+      "modification_type": "combined",
+      "rules": {
+        "teams": 2,
+        "starting_score": 0,
+        "shooting_mechanic": "Teams shoot a NET at a BALL",
+        "scoring_condition": "Score increases by 1 when net MISSES the ball",
+        "scoring_on": "miss",
+        "score_increment": 1,
+        "score_representation": "points",
+        "win_condition": "Team with highest score wins"
+      },
+      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a net at a ball. Missing the ball increases score by 1. Highest score wins.",
+      "modification_details": {
+        "combines": ["MISSING", "SWITCH"],
+        "swaps": ["ball", "net"],
+        "inverts": "reward_structure",
+        "challenges": "multiple_modifications"
+      }
+    }
+  }
+}
