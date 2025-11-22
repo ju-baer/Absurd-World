@@ -18,13 +18,12 @@
       "description": "Base task where models receive game commentary and ruleset, then determine which team won. No examples provided.",
       "prompt_structure": {
         "includes_examples": false,
-        "includes_ruleset": true,
         "includes_commentary": true,
         "includes_question": true,
         "reasoning_prompt": false
       },
       "purpose": "Establish baseline performance for rule comprehension and outcome determination",
-      "example_prompt_template": ""
+      "example_prompt_template": "Here are the rules:\n{ruleset_description}\n\nGame Commentary:\n{game_commentary}\n\nQuestion: Which team won the game?\nAnswer:"
     },
     
     "DO-FS": {
@@ -33,13 +32,12 @@
       "prompt_structure": {
         "includes_examples": true,
         "num_examples": 3,
-        "includes_ruleset": true,
         "includes_commentary": true,
         "includes_question": true,
         "reasoning_prompt": false
       },
       "purpose": "Test whether models can learn from examples to improve performance on absurd rules",
-      "example_prompt_template": ""
+      "example_prompt_template": "Here are the rules:\n{ruleset_description}\n\nExample 1:\n{example_1_commentary}\nAnswer: {example_1_answer}\n\nExample 2:\n{example_2_commentary}\nAnswer: {example_2_answer}\n\nExample 3:\n{example_3_commentary}\nAnswer: {example_3_answer}\n\nNow answer this:\n{game_commentary}\n\nQuestion: Which team won the game?\nAnswer:"
     },
     
     "DO-CoT": {
@@ -47,13 +45,13 @@
       "description": "Models are prompted to think step-by-step before answering. Tests whether explicit reasoning improves performance on absurd rules.",
       "prompt_structure": {
         "includes_examples": true,
-        "includes_ruleset": true,
+        "num_examples": 3,
         "includes_commentary": true,
         "includes_question": true,
         "reasoning_prompt": true
       },
       "purpose": "Evaluate if explicit step-by-step reasoning helps models handle counter-intuitive rules",
-      "example_prompt_template": ""
+      "example_prompt_template": "Here are the rules:\n{ruleset_description}\n\nExample 1:\n{example_1_commentary}\nAnswer: {example_1_answer}\n\nExample 2:\n{example_2_commentary}\nAnswer: {example_2_answer}\n\nExample 3:\n{example_3_commentary}\nAnswer: {example_3_answer}\n\nNow answer this:\n{game_commentary}\n\nQuestion: Which team won the game? Let's think step by step:\n1. First, let's track each team's score\n2. Then, apply the winning condition\n\nAnswer:"
     },
     
     "Worst Prompts": {
@@ -61,7 +59,6 @@
       "description": "Contains poorly worded or ambiguous prompts to test robustness. Includes grammar errors, unclear phrasing, or confusing structures.",
       "prompt_structure": {
         "includes_examples": false,
-        "includes_ruleset": true,
         "includes_commentary": true,
         "includes_question": true,
         "reasoning_prompt": false,
@@ -73,7 +70,7 @@
         ]
       },
       "purpose": "Test model robustness to suboptimal or confusing prompt formulations",
-      "example_prompt_template": ""
+      "example_prompt_template": "Rules are:\n{ruleset_description_with_errors}\n\nThe game:\n{game_commentary_with_errors}\n\nwho win?\nAnswer:"
     }
   },
   
@@ -93,7 +90,6 @@
         "win_condition": "Team with highest score wins"
       },
       "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net increases score by 1. Highest score wins.",
-      "difficulty": "baseline",
     },
     
     "MISSING": {
