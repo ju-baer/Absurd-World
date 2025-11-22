@@ -110,7 +110,6 @@ We evaluated 17 models across three categories:
 
 #### Reasoning Models (specialized for reasoning)
 - deepseek/deepseek-r1-0528
-- thedrummer/valkyrie-49b-v1
 - mistralai/magistral-small-2506
 - nvidia/llama-3.1-nemotron-ultra-253b-v1
 - perplexity/sonar-reasoning
