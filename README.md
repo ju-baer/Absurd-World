@@ -116,37 +116,37 @@ We evaluated 17 models across three categories:
 
 ---
 
-## Results
+## Running the Experiments
 
-### Initial Results (Before Grammar Fix)
+### Prerequisites
+1. **Python Environment**:
+   - Ensure Python 3.8+ is installed.
 
-| Ruleset | Average Score |
-|---------|--------------|
-| REAL | 0.899 |
-| ICE CREAM | 0.895 |
-| CAR | 0.898 |
-| SWITCH | 0.888 |
-| LEAST | 0.882 |
-| **MISSING** | **0.814**  |
-| **MISS & SWITCH** | **0.810**  |
+2. **API Key**:
+   - Obtain an OpenRouter API key and keep it ready.
 
-**Key Finding:** Models significantly underperformed on **MISSING** and **MISS & SWITCH** rulesets.
+### Steps to Run
+1. **Run a Single Task**:
+   - To evaluate a specific ruleset with a set of models, use the `task_1` function in `main.py`.
+   - Example:
+     ```bash
+     python main.py --task DO --api_key YOUR_API_KEY --num_sims 100 --ruleset "Switch" --models "cheap"
+     ```
 
-### Improved Results (After Grammar Fix)
+2. **Run All Rulesets**:
+   - To evaluate all rulesets for a specific task, use the `run_all_rulesets` function.
+   - Example:
+     ```bash
+     python main.py --task DO --api_key YOUR_API_KEY --num_sims 100 --models "all"
+     ```
 
-| Task | REAL | MISSING | LEAST | ICE CREAM | CAR | SWITCH | MISS & SWITCH |
-|------|---------|---------|-------|-----------|-----|--------|---------------|
-| **DO** | 0.968 | 0.912 | 0.958 | 0.973 | 0.966 | 0.964 | 0.909 |
-| **DOFS** | 0.869 | 0.808 | 0.853 | 0.878 | 0.866 | 0.858 | **0.797** |
+3. **Run Full Experiment**:
+   - To run all tasks and rulesets, use the `run_full_exp` function.
+   - Example:
+     ```bash
+     python main.py --folder_name "experiment_results" --api_key YOUR_API_KEY --num_sims 100 --models "all"
+     ```
 
-### Key Insights
-
-1. **Prompt Sensitivity**: A grammar fix dramatically improved model performance, demonstrating high sensitivity to prompt wording.
-
-2. **Rule Complexity**: **MISSING** and **MISS & SWITCH** variants remained the most challenging, even after improvements.
-
-3. **Few-Shot Paradox**: Few-shot performance was **lower** than zero-shot across all rulesets, contrary to expected behavior. This unexpected finding requires further investigation.
-
-4. **Consistent Patterns**: Performance degradation was consistent across model categories for complex rule variants.
-
----
+### Output
+- Results are saved as CSV files in the specified folder.
+- Each file contains detailed model responses and outcomes for the experiments.

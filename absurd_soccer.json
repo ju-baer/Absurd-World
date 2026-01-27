@@ -67,7 +67,7 @@
         "score_representation": "points",
         "win_condition": "Team with highest score wins"
       },
-      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net increases score by 1. Highest score wins.",
+      "full_description": "Two teams of players. Each team starts with a score of 0. Five matches per game. Teams alternate shooting a ball at a net. Hitting the net increases score by 1. Highest score wins."
     },
     
     "MISSING": {
