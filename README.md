@@ -2,13 +2,15 @@
 
 <img src="absurd.png" alt="Absurd Soccer Logo" width="200"/>
 
-<h1>Absurd Soccer: <em> Exploring LLM reasoning capabilities through absurd world models </em> </h1>
+<h1>Absurd World: <em> A Simple Yet Powerful Method to Absurdify the Real-world for Probing LLM Reasoning Capabilities </em> </h1>
 
 *When the rules of reality change, even in trivial ways, can AI adapt as seamlessly as humans do?*
 <br>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square)](https://www.python.org/downloads/)
+[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-orange?style=flat-square)](https://huggingface.co/datasets/jub-aer/Absurd-World)
+
 
 <br>
 
