@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square)](https://www.python.org/downloads/)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-orange?style=flat-square)](https://huggingface.co/datasets/jub-aer/Absurd-World)
-
+[![arXiv](https://img.shields.io/badge/arXiv-1234.56789-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2605.09678)
 
 <br>
 
@@ -152,3 +152,18 @@ We evaluated 17 models across three categories:
 ### Output
 - Results are saved as CSV files in the specified folder.
 - Each file contains detailed model responses and outcomes for the experiments.
+
+
+## Citation
+
+```bibtex
+@misc{albright2026absurdworldsimplepowerful,
+      title={Absurd World: A Simple Yet Powerful Method to Absurdify the Real-world for Probing LLM Reasoning Capabilities}, 
+      author={Ryan Albright and Golam Md Muktadir and Zarif Ikram and S M Jubaer and Mehrab Hossain and Dianbo Liu},
+      year={2026},
+      eprint={2605.09678},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2605.09678}, 
+}
+```
